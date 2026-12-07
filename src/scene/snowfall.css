@@ -1,0 +1,43 @@
+.snowfall {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  mask-image: linear-gradient(transparent, #000 8%, #000 90%, transparent);
+}
+.snowfall[hidden] { display: none; }
+.scene-fallback .scene-photo,
+.scene-fallback .fallback-note { position: relative; z-index: 2; }
+.snowfall-lane {
+  position: absolute;
+  top: 0;
+  left: var(--snow-x);
+  height: 100%;
+  width: var(--snow-size);
+  animation: snowfall-descend var(--snow-duration) linear infinite;
+  animation-delay: var(--snow-delay);
+}
+.snowfall-lane i {
+  display: block;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  background: #eff6fa;
+  border-radius: 50%;
+  opacity: var(--snow-opacity);
+  animation: snowfall-sway var(--snow-sway) ease-in-out infinite alternate;
+  animation-delay: var(--snow-delay);
+}
+.snowfall[data-paused='true'] .snowfall-lane,
+.snowfall[data-paused='true'] .snowfall-lane i { animation-play-state: paused; }
+@keyframes snowfall-descend {
+  from { transform: translateY(-12px); }
+  to { transform: translateY(calc(100% + 12px)); }
+}
+@keyframes snowfall-sway {
+  from { transform: translateX(calc(-1 * var(--snow-drift))); }
+  to { transform: translateX(var(--snow-drift)); }
+}
+@media (max-width: 800px) { .snowfall-lane:nth-child(n + 25) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }

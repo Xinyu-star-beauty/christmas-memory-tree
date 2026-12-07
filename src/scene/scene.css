@@ -1,0 +1,79 @@
+.app { min-height: 850px; height: 100svh; --accent: #e8c98b; }
+.app.theme-snow { --accent: #b8e4f4; background: radial-gradient(ellipse at 65% 55%, #123d51, #07111f 70%); }
+.app.theme-classic { --accent: #e8c98b; background: radial-gradient(ellipse at 65% 55%, #14392f, #07111f 70%); }
+.intro { top: 22%; left: 5.2%; max-width: 38%; }
+.intro h1 { font-family: 'Songti SC', 'SimSun', serif; font-size: clamp(32px, 3.5vw, 62px); line-height: 1.35; letter-spacing: .01em; }
+.intro h1 em { font-style: normal; color: var(--accent); }
+.intro-copy { max-width: 300px; line-height: 2; }
+.scene-shell { position: absolute; left: 32%; right: 1%; top: 80px; bottom: 125px; height: auto; min-height: 0; max-width: none; z-index: 1; }
+.memory-scene { position: absolute; inset: 0; touch-action: none; cursor: grab; overflow: hidden; }
+.memory-scene:active { cursor: grabbing; }
+.memory-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-photo { position: absolute; left: 0; top: 0; width: 78px; height: 100px; background: #f7f2e8; border: 0; padding: 5px 5px 0; cursor: pointer; box-shadow: 0 6px 18px #0007; will-change: transform; user-select: none; }
+.scene-photo::before { content: ''; position: absolute; height: 16px; width: 1px; background: #e8c98b; bottom: 100%; left: 50%; }
+.scene-photo img { width: 100%; height: 73px; object-fit: cover; pointer-events: none; display: block; }
+.scene-photo span { color: #27303b; font-size: 9px; line-height: 22px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scene-photo:hover, .scene-photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tree-top-star { position: absolute; left: 0; top: 0; width: 54px; height: 54px; border: 0; background: transparent; display: grid; place-items: center; color: var(--accent); filter: drop-shadow(0 0 12px var(--accent)); cursor: pointer; }
+.scene-hint { top: 8px; right: 5%; font-size: 11px; pointer-events: none; }
+.mode-label { bottom: 2px; }
+.scene-options { position: absolute; left: 5.2%; top: 60%; width: min(320px, 28%); z-index: 5; }
+.theme-switch { display: flex; gap: 5px; flex-wrap: wrap; }
+.theme-switch button { display: flex; align-items: center; gap: 6px; padding: 0 10px; min-height: 44px; border-radius: 7px; background: #102031; border: 1px solid #ffffff20; color: #b8c1cb; cursor: pointer; font-size: 11px; }
+.theme-switch button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); background: #ffffff08; }
+.theme-switch i { width: 9px; height: 9px; border-radius: 50%; }
+.music-control { margin-top: 24px; border-top: 1px solid #ffffff15; padding-top: 17px; }
+.music-track { display: flex; gap: 10px; color: var(--accent); font-size: 12px; align-items: center; }
+.music-track span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-actions { display: flex; gap: 8px; margin-top: 7px; }
+.music-actions button { display: flex; gap: 6px; align-items: center; background: transparent; color: #bac5cf; border: 0; cursor: pointer; min-height: 44px; padding: 0 6px; font-size: 11px; }
+.music-control small { display: block; color: #8d9da9; font-size: 10px; line-height: 1.7; }
+.zoom-controls { position: absolute; right: 5.2%; bottom: 56px; display: flex; gap: 3px; align-items: center; border: 1px solid #ffffff20; border-radius: 28px; z-index: 8; }
+.zoom-controls button { border: 0; background: transparent; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+.zoom-controls button:disabled { opacity: .3; cursor: default; }
+.zoom-controls span { font-size: 10px; min-width: 34px; text-align: center; }
+.controls { bottom: 56px; }
+.control-button.primary { background: var(--accent); }
+.tree-empty { position: absolute; bottom: 40px; width: 100%; text-align: center; color: #c3c9ce; font-size: 12px; pointer-events: none; }
+.scene-fallback { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 24px; overflow-y: auto; }
+.scene-fallback .scene-photo { position: static; transform: none !important; opacity: 1 !important; }
+.fallback-note { flex-basis: 100%; text-align: center; font-size: 12px; color: #bbcbd6; }
+:focus-visible { outline: 2px solid var(--accent, #e8c98b); outline-offset: 4px; }
+.icon-button { min-width: 44px; min-height: 44px; }
+.library-drawer { position: relative; }
+.editor-card { overflow: auto; }
+.focus-overlay { overflow-y: auto; }
+.focus-photo img { aspect-ratio: auto; max-height: 62vh; width: 100%; }
+.focus-caption { max-height: 30vh; overflow-y: auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.setting-row input { display: block; position: absolute; opacity: 0; width: 38px; height: 30px; right: 40px; }
+.setting-row input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 800px) {
+  .app { height: auto; min-height: 1020px; }
+  .topbar { padding: 18px 22px 0; }
+  .intro { top: 94px; left: 7%; max-width: 86%; }
+  .intro h1 { font-size: 34px; line-height: 1.3; margin-bottom: 12px; }
+  .intro .eyebrow { font-size: 8px; margin-bottom: 12px; }
+  .intro-copy { font-size: 11px; max-width: 100%; }
+  .scene-shell { top: 270px; left: 0; right: 0; bottom: auto; height: 470px; min-height: 0; }
+  .scene-hint { top: 0; width: 100%; right: 0; justify-content: center; font-size: 10px; }
+  .scene-photo { width: 75px; height: 98px; }
+  .scene-photo img { height: 70px; }
+  .scene-options { top: 810px; width: 86%; left: 7%; }
+  .scene-options > .eyebrow { display: none; }
+  .theme-switch { justify-content: center; }
+  .music-control { margin-top: 12px; padding-top: 12px; }
+  .music-track { font-size: 11px; }
+  .music-control small { font-size: 9px; }
+  .music-actions { position: absolute; right: 0; top: 62px; margin: 0; }
+  .music-track span { max-width: 130px; }
+  .music-control small { margin-top: 16px; }
+  .controls { top: 752px; bottom: auto; padding: 4px; }
+  .control-button { min-width: 44px; min-height: 44px; justify-content: center; }
+  .zoom-controls { right: 14px; bottom: auto; top: 687px; }
+  .zoom-controls button { width: 36px; height: 44px; }
+  .mode-label { left: 22px; transform: none; bottom: 15px; font-size: 9px; }
+  .footer-note { bottom: 22px; left: 7%; right: 7%; }
+  .focus-photo img { max-height: 40vh; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after { animation: none !important; transition-duration: .01ms !important; }
